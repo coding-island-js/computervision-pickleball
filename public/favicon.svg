@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Pickleball Swing Check">
+  <rect width="32" height="32" rx="7" fill="#2a4fb0"/>
+  <circle cx="16" cy="16" r="10" fill="#fff"/>
+  <!-- pickleball holes -->
+  <g fill="#2a4fb0">
+    <circle cx="16" cy="9.5" r="1.5"/>
+    <circle cx="11.2" cy="12.8" r="1.5"/>
+    <circle cx="20.8" cy="12.8" r="1.5"/>
+    <circle cx="11.2" cy="19.2" r="1.5"/>
+    <circle cx="20.8" cy="19.2" r="1.5"/>
+    <circle cx="16" cy="22.5" r="1.5"/>
+  </g>
+  <!-- one pink hole: the "one fix" accent -->
+  <circle cx="16" cy="16" r="1.7" fill="#d6006c"/>
+</svg>

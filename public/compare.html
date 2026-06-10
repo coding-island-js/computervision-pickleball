@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frames vs True Video — Pickleball Form Check (local test)</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .lab { background:#fff8e6; border:1px solid #f0e0a8; border-radius:10px; padding:10px 14px; font-size:13px; color:#7a5d00; margin-bottom:18px; }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+    @media (max-width:640px){ .cols{ grid-template-columns:1fr; } }
+    .engine { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+    .engine h3 { font-family:'Inter'; font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); display:flex; justify-content:space-between; align-items:center; }
+    .engine .time { color:var(--muted); font-size:12px; font-weight:500; text-transform:none; letter-spacing:0; }
+    .engine .fix { font-family:'DM Serif Display',serif; font-size:20px; line-height:1.25; margin-top:12px; }
+    .engine .why { color:var(--muted); font-size:14px; margin-top:10px; }
+    .engine .drill { margin-top:12px; padding:12px; background:var(--bg); border-left:4px solid var(--pop); border-radius:10px; font-size:13px; }
+    .engine .pending { color:var(--muted); font-size:14px; margin-top:12px; }
+    .engine .err { color:#b42318; font-size:14px; margin-top:12px; }
+
+    /* scannable result sections */
+    .chip { display:inline-block; background:var(--bg); border:1px solid var(--line); color:var(--ink); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; padding:4px 10px; border-radius:999px; }
+    .cue { font-family:'DM Serif Display',serif; font-weight:400; font-size:24px; line-height:1.15; margin:10px 0 12px; }
+    .line { display:flex; gap:10px; align-items:baseline; font-size:15px; margin-top:8px; }
+    .lbl { font-weight:700; font-size:10px; text-transform:uppercase; letter-spacing:.07em; color:var(--accent); flex:none; }
+    .whyline { color:var(--muted); font-size:13px; margin-top:8px; }
+    .drillbox { margin-top:14px; padding:12px 14px; background:var(--bg); border-left:4px solid var(--pop); border-radius:10px; font-size:14px; }
+    .drillbox .lbl { display:block; color:var(--ink); margin-bottom:4px; }
+
+    /* "coach is reviewing" loader */
+    .think { display:flex; flex-direction:column; align-items:center; gap:16px; padding:26px 0 20px; }
+    .court { width:64px; height:14px; border-radius:50%; background:rgba(0,0,0,.08); margin-top:-6px; animation:shadow .7s ease-in-out infinite alternate; }
+    .pball {
+      width:30px; height:30px; border-radius:50%;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 26% 52%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 74% 52%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 50% 80%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 32% 30%, #e8ff66, #a9dd00);
+      animation:bounce .7s cubic-bezier(.5,.05,.5,.95) infinite alternate;
+    }
+    @keyframes bounce { from { transform:translateY(2px) scaleY(.96); } to { transform:translateY(-22px) scaleY(1.04); } }
+    @keyframes shadow { from { transform:scaleX(1); opacity:.5; } to { transform:scaleX(.7); opacity:.25; } }
+    .thinkmsg { color:var(--muted); font-size:14px; min-height:18px; text-align:center; animation:fade 1.5s ease-in-out infinite; }
+    @keyframes fade { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+    @media (prefers-reduced-motion: reduce) { .pball,.court,.thinkmsg { animation:none; } }
+
+    .choices { display:flex; flex-direction:column; gap:10px; }
+    .secondary { background:#fff; color:var(--ink); border:1px solid var(--line); }
+    .secondary:hover { background:var(--bg); }
+    #previewWrap { position:relative; }
+    .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+    .overlay .count { font-family:'DM Serif Display',serif; font-size:96px; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.6); }
+    .overlay .rec { position:absolute; top:12px; left:12px; background:rgba(0,0,0,.6); color:#fff; padding:6px 12px; border-radius:999px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; }
+    .overlay .dot { width:10px; height:10px; border-radius:50%; background:#ff3b30; animation:pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity:.3; } }
+    .hint { color:var(--muted); font-size:13px; text-align:center; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <main style="max-width:760px;">
+    <p class="kicker">Local test · Gemini 2.5 Flash</p>
+    <h1 style="font-size:30px;">Frames vs True Video</h1>
+    <p class="lab">⚙️ Local tool. Record or upload one swing — it runs <b>both</b> engines side by side. Camera works here because <code>localhost</code> is a secure context (no HTTPS needed).</p>
+
+    <section class="card">
+      <input type="file" id="fileInput" accept="video/*" hidden />
+
+      <div class="choices" id="chooser">
+        <button class="cta" id="recordBtn" type="button">📹 Record a swing (10s)</button>
+        <button class="cta secondary" id="uploadBtn" type="button">📁 Or upload a clip</button>
+        <p class="hint">Prop your laptop up, hit record, you get a 3-2-1 countdown then 10 seconds.</p>
+      </div>
+
+      <div id="stage" hidden>
+        <div id="previewWrap">
+          <video id="preview" playsinline muted></video>
+          <div class="overlay" id="overlay" hidden></div>
+        </div>
+        <button class="cta" id="runBtn" hidden>Compare both engines</button>
+        <p class="reset" id="resetBtn" hidden>↺ Start over</p>
+      </div>
+    </section>
+
+    <section class="cols" id="cols" hidden>
+      <div class="engine" id="framesCard">
+        <h3>📸 Frames (16 stills) <span class="time" id="framesTime"></span></h3>
+        <div id="framesBody"><p class="pending">…</p></div>
+      </div>
+      <div class="engine" id="videoCard">
+        <h3>🎥 True Video <span class="time" id="videoTime"></span></h3>
+        <div id="videoBody"><p class="pending">…</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="compare.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pickleball Form Check — One swing, one clear fix</title>
+  <meta name="description" content="Record a 10-second pickleball forehand at home and an AI coach tells you the single most important thing to fix. Free, no login, video deleted after analysis." />
+  <link rel="canonical" href="https://pickleball.withmagic.ai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pickleball Form Check — One swing, one clear fix" />
+  <meta property="og:description" content="Film one forehand. Get one clear fix from an AI coach. Free." />
+  <meta property="og:url" content="https://pickleball.withmagic.ai/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Variant 1 — Editorial. Light, text-forward, generous whitespace. */
+    body { background:#fbfaf8; }
+    main { max-width:620px; }
+    .skip { position:absolute; left:-999px; top:auto; }
+    .skip:focus { left:16px; top:16px; background:#fff; padding:8px 12px; border:2px solid var(--accent); border-radius:8px; z-index:10; }
+    h1 { font-size:44px; letter-spacing:-0.015em; }
+    .lede { font-size:19px; color:var(--muted); max-width:46ch; margin-top:18px; }
+    .prose { margin-top:48px; }
+    .prose h2 { font-family:'DM Serif Display',serif; font-weight:400; font-size:22px; margin-bottom:8px; }
+    .prose p { color:#333; margin-bottom:8px; }
+    .prose ol { color:#333; margin:8px 0 0 20px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    a:focus-visible, button:focus-visible { outline:3px solid #1f6feb55; outline-offset:2px; }
+    nav.foot { margin-top:14px; display:flex; gap:18px; flex-wrap:wrap; }
+    nav.foot a { color:var(--ink); }
+    hr { border:none; border-top:1px solid var(--line); margin:44px 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="hero">
+      <p class="kicker">AI Pickleball Form Check</p>
+      <h1>One swing.<br />One clear fix.</h1>
+      <p class="lede">Record a 10-second forehand shadow swing at home. An AI coach watches it and tells you the single most important thing to fix — nothing more.</p>
+    </header>
+
+    <section class="card" aria-label="Analyze your swing">
+      <input type="file" id="fileInput" accept="video/*" aria-label="Upload a swing video" hidden />
+      <div class="choices" id="chooser">
+        <button class="cta" id="recordBtn" type="button">Record my swing</button>
+        <button class="cta secondary" id="uploadBtn" type="button">Upload a clip</button>
+        <p class="hint">Prop your phone up, hit record — a 3-2-1 countdown, then 10 seconds.</p>
+      </div>
+      <div id="stage" hidden>
+        <div id="previewWrap">
+          <video id="preview" playsinline muted aria-label="Your recorded swing"></video>
+          <div class="overlay" id="overlay" role="status" aria-live="assertive" hidden></div>
+        </div>
+        <button class="cta" id="analyzeBtn" hidden>Check my form</button>
+        <p class="reset" id="resetBtn" role="button" tabindex="0" hidden>↺ Start over</p>
+      </div>
+    </section>
+
+    <section class="card" id="result" role="status" aria-live="polite" aria-atomic="true" hidden></section>
+
+    <section class="capture" id="capture" hidden>
+      <p>Want a fresh fix each week as you practice?</p>
+      <form id="emailForm">
+        <label for="emailInput" class="skip">Email address</label>
+        <input type="email" id="emailInput" placeholder="you@email.com" required />
+        <button type="submit">Notify me</button>
+      </form>
+      <p class="capture-done" id="captureDone" hidden>Got it — talk soon.</p>
+    </section>
+
+    <hr />
+    <section class="prose">
+      <h2>How it works</h2>
+      <ol>
+        <li>Record or upload a 5–10 second forehand swing.</li>
+        <li>An AI coach reads the motion across the whole swing.</li>
+        <li>You get one fix, why it matters, and a drill — in plain language.</li>
+      </ol>
+      <p style="margin-top:24px;"><strong>Why only one fix?</strong> Because fixing one thing well beats reading a list you'll forget. Come back tomorrow for the next one.</p>
+      <nav class="foot" aria-label="Footer">
+        <a href="#main">Try it</a>
+        <a href="#main">How it works</a>
+        <span style="color:var(--muted)">Free · no login · your video is deleted after analysis</span>
+      </nav>
+    </section>
+  </main>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Pickleball Form Check","applicationCategory":"SportsApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Record a pickleball forehand and get one AI form fix.","url":"https://pickleball.withmagic.ai/"}
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

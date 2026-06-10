@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /og.html
+Disallow: /apple-icon.html
+Disallow: /compare.html
+Disallow: /loaders.html
+
+Sitemap: https://pickleball.withmagic.ai/sitemap.xml

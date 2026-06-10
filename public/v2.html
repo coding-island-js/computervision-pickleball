@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pickleball form check — film one swing, get one fix</title>
+  <meta name="description" content="A no-nonsense tool: record a 10s pickleball forehand, get one AI form fix. Free, no signup, video deleted after analysis." />
+  <link rel="canonical" href="https://pickleball.withmagic.ai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="pickleball form check" />
+  <meta property="og:description" content="film one swing, get one fix. free." />
+  <meta property="og:url" content="https://pickleball.withmagic.ai/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Variant 2 — Hacker / utilitarian. Monospace, bare, fast. Light. */
+    :root { --accent:#0a7d2c; }
+    body { background:#f7f7f4; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#1a1a1a; }
+    main { max-width:560px; }
+    .skip { position:absolute; left:-999px; }
+    .skip:focus { left:12px; top:12px; background:#fff; padding:8px; border:2px solid var(--accent); z-index:10; }
+    .kicker, h1, .cue { font-family:ui-monospace,Menlo,Consolas,monospace; }
+    h1 { font-size:24px; font-weight:700; letter-spacing:-0.01em; line-height:1.3; text-transform:none; }
+    .rule { border:none; border-top:1px dashed #b9b9b3; margin:18px 0; }
+    .kicker { color:var(--accent); }
+    .sub { font-size:15px; color:#444; }
+    .card { border:1px solid #cfcfc8; border-radius:6px; background:#fff; }
+    .cta { border-radius:6px; font-family:inherit; }
+    .cta.secondary { background:#fff; }
+    .hint { font-size:12px; }
+    .cue { font-family:ui-monospace,Menlo,monospace; font-size:20px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    a:focus-visible, button:focus-visible { outline:3px solid #0a7d2c55; outline-offset:2px; }
+    .meta { font-size:13px; color:#555; margin-top:8px; }
+    nav.foot { margin-top:14px; font-size:13px; display:flex; gap:14px; flex-wrap:wrap; }
+    nav.foot a { color:#1a1a1a; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+  <main id="main">
+    <header>
+      <p class="kicker">AI PICKLEBALL FORM CHECK</p>
+      <hr class="rule" />
+      <h1>film one swing.<br />get one fix.</h1>
+      <p class="sub">record a 10-second forehand. an AI coach returns the single most important correction. that's the whole tool.</p>
+    </header>
+
+    <section class="card" aria-label="Analyze your swing" style="margin-top:18px;">
+      <input type="file" id="fileInput" accept="video/*" aria-label="Upload a swing video" hidden />
+      <div class="choices" id="chooser">
+        <button class="cta" id="recordBtn" type="button">[ record ]</button>
+        <button class="cta secondary" id="uploadBtn" type="button">[ upload a clip ]</button>
+        <p class="hint">prop phone up · 3-2-1 · records 10s</p>
+      </div>
+      <div id="stage" hidden>
+        <div id="previewWrap">
+          <video id="preview" playsinline muted aria-label="Your recorded swing"></video>
+          <div class="overlay" id="overlay" role="status" aria-live="assertive" hidden></div>
+        </div>
+        <button class="cta" id="analyzeBtn" hidden>&gt; check my form</button>
+        <p class="reset" id="resetBtn" role="button" tabindex="0" hidden>↺ start over</p>
+      </div>
+    </section>
+
+    <section class="card" id="result" role="status" aria-live="polite" aria-atomic="true" hidden></section>
+
+    <section class="capture" id="capture" hidden>
+      <p>get a new fix each week?</p>
+      <form id="emailForm">
+        <label for="emailInput" class="skip">Email address</label>
+        <input type="email" id="emailInput" placeholder="you@email.com" required />
+        <button type="submit">subscribe</button>
+      </form>
+      <p class="capture-done" id="captureDone" hidden>ok. talk soon.</p>
+    </section>
+
+    <hr class="rule" style="margin-top:28px;" />
+    <p class="meta">free. no signup. your video is deleted after analysis.</p>
+    <nav class="foot" aria-label="Footer">
+      <a href="#main">run it</a><a href="#main">how it works</a><a href="#main">about</a>
+    </nav>
+  </main>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Pickleball Form Check","applicationCategory":"SportsApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://pickleball.withmagic.ai/"}
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

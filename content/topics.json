@@ -1,0 +1,272 @@
+{
+  "_comment": "Operational queue for the auto-writer. Writer picks the first status:queued item in array order, writes it, flips to published. Full keyword universe + rationale lives in content/keyword-research.md (this file = active pipeline). fit = tool funnel fit (H/M/L). Order = priority, clean 'fix'-shaped articles before definitional ones.",
+  "cadence": "Mon+Thu",
+  "topics": [
+    {
+      "slug": "swinging-arm-not-body",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Are you swinging with your arm instead of your body?",
+      "intent": "pickleball forehand weak / arm swing / sore elbow",
+      "anchor": "Turn shoulders and hips first, then let the arm follow.",
+      "status": "published",
+      "published": "2026-06-04"
+    },
+    {
+      "slug": "pickleball-forehand-into-net",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Why does my pickleball forehand keep going into the net?",
+      "intent": "forehand into net / hitting net / too low",
+      "anchor": "Open the paddle face and swing low-to-high so the ball lifts over the net.",
+      "status": "published",
+      "published": "2026-06-05"
+    },
+    {
+      "slug": "pickleball-contact-point-too-late",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Why do I keep hitting the pickleball too late?",
+      "intent": "late contact / hitting beside body / cramped forehand",
+      "anchor": "Make contact out in front of your body, not beside it. Prepare the paddle earlier.",
+      "status": "published",
+      "published": "2026-06-05"
+    },
+    {
+      "slug": "pickleball-forehand-flying-long",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Why does my pickleball forehand keep flying long?",
+      "intent": "forehand too deep / sails out / over the baseline",
+      "anchor": "Close the paddle face slightly and finish low-to-high with a shorter, controlled swing.",
+      "status": "published",
+      "published": "2026-06-08"
+    },
+    {
+      "slug": "pickleball-paddle-grip-too-tight",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Are you gripping your pickleball paddle too tight?",
+      "intent": "grip pressure / death grip / no control or feel",
+      "anchor": "Hold it like a tube of toothpaste you don't want to squeeze. Loose grip = more control.",
+      "status": "published",
+      "published": "2026-06-08"
+    },
+    {
+      "slug": "pickleball-serve-into-net",
+      "cluster": "serve",
+      "fit": "H",
+      "title": "Why does my pickleball serve keep hitting the net?",
+      "intent": "serve into net / serve too low / fault",
+      "anchor": "Use a longer upward swing and contact the ball in front so it arcs up and over the net.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-weak-backhand",
+      "cluster": "backhand",
+      "fit": "H",
+      "title": "Why is my pickleball backhand so weak?",
+      "intent": "weak backhand / no power / armed backhand",
+      "anchor": "Turn your shoulders fully before contact and use a continental grip; two hands adds stability.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-dinks-popping-up",
+      "cluster": "dink",
+      "fit": "M",
+      "title": "Why do my pickleball dinks keep popping up?",
+      "intent": "dinks popping up / too high / attackable",
+      "anchor": "Soften your grip to a 3/10, get low with your knees, and lift with a short compact swing, not the wrist.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-practice-without-partner",
+      "cluster": "at-home",
+      "fit": "M",
+      "title": "How to practice pickleball alone (no partner, no court)",
+      "intent": "practice alone / solo / no partner / at home",
+      "anchor": "Use a wall and shadow swings: wall rallies, dinks, serves, and mirror checks build real skills solo.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-serve-going-out",
+      "cluster": "serve",
+      "fit": "H",
+      "title": "Why does my pickleball serve keep going out?",
+      "intent": "serve too long / sails out / out of bounds",
+      "anchor": "Shorten the swing and add an upward brush for arc; aim deep but a few feet inside the baseline.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-split-step",
+      "cluster": "footwork",
+      "fit": "M",
+      "title": "Why you feel late in pickleball: the split step",
+      "intent": "feeling late / slow reactions / split step",
+      "anchor": "Do a small two-footed hop, landing on your toes, just as your opponent contacts the ball.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-third-shot-drop-vs-drive",
+      "cluster": "third-shot",
+      "fit": "M",
+      "title": "Third shot drop vs drive: which should you hit?",
+      "intent": "drop or drive / third shot choice / when to use",
+      "anchor": "Drive a high, short return; drop a low, deep one. Default to the drop when you're pushed back.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-backhand-one-vs-two-handed",
+      "cluster": "backhand",
+      "fit": "H",
+      "title": "One-handed or two-handed pickleball backhand?",
+      "intent": "one handed vs two handed backhand / which",
+      "anchor": "Most players gain control and power faster with two hands; switch to one hand for reach and slices.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-forehand-drills-no-court",
+      "cluster": "at-home",
+      "fit": "H",
+      "title": "5 pickleball forehand drills you can do at home with no court",
+      "intent": "solo forehand drills / practice at home / no partner",
+      "anchor": "Shadow swings, wall drives, and a mirror check build a repeatable forehand at home.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-forehand-no-follow-through",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Why your pickleball forehand needs a follow-through",
+      "intent": "no follow through / stabbing / poking the ball",
+      "anchor": "Finish the swing with the paddle up near your opposite shoulder, toward your target.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-forehand-open-stance",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Open stance or closed? The simple fix for your forehand setup",
+      "intent": "forehand stance / footwork / weight transfer",
+      "anchor": "Open your paddle-side foot, load weight on it, then rotate through the shot.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-too-much-wrist-forehand",
+      "cluster": "forehand",
+      "fit": "H",
+      "title": "Are you using too much wrist on your forehand?",
+      "intent": "wrist flick / floppy wrist / inconsistent contact",
+      "anchor": "Keep the wrist firm through contact. Let body rotation, not the wrist, make the power.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-third-shot-drop-popping-up",
+      "cluster": "third-shot",
+      "fit": "M",
+      "title": "Why does my third shot drop keep popping up?",
+      "intent": "third shot drop too high / popping up / floats",
+      "anchor": "Soften the grip and lift with a slow low-to-high arc from the legs, not a punch.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-cross-court-dink",
+      "cluster": "dink",
+      "fit": "M",
+      "title": "How to hit a cross-court dink in pickleball",
+      "intent": "cross court dink / angle dink / how to",
+      "anchor": "Aim the paddle face across your body to the far sideline; push gently and keep it low over the net.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-serve-more-power",
+      "cluster": "serve",
+      "fit": "H",
+      "title": "How to add power to your pickleball serve",
+      "intent": "more powerful serve / serve harder / depth",
+      "anchor": "Use a fuller shoulder turn and step in; relax the arm and accelerate through contact out front.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-backhand-slice",
+      "cluster": "backhand",
+      "fit": "H",
+      "title": "How to hit a backhand slice (and stop it floating)",
+      "intent": "backhand slice / chop / floating / how to",
+      "anchor": "High-to-low swing, slightly open face, firm wrist; keep it compact so it stays low, not floaty.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-return-too-short",
+      "cluster": "return",
+      "fit": "H",
+      "title": "Why is my pickleball return of serve so short?",
+      "intent": "short return / weak return / not deep",
+      "anchor": "Take a fuller swing and aim deep, a few feet inside the baseline, then move up to the kitchen.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-popping-up-at-kitchen",
+      "cluster": "volley",
+      "fit": "L",
+      "title": "Why do I keep popping the ball up at the kitchen?",
+      "intent": "popping up at net / kitchen / volley too high",
+      "anchor": "Loosen your grip and keep the paddle still out front; let the ball hit it instead of swinging.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-reset-shot",
+      "cluster": "volley",
+      "fit": "L",
+      "title": "How to reset a pickleball and kill the speed-up",
+      "intent": "reset shot / block / absorb pace / soft hands",
+      "anchor": "Get low, soft hands at 3/10, paddle out front; absorb the pace and float it into the kitchen.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-missing-overheads",
+      "cluster": "overhead",
+      "fit": "L",
+      "title": "Why do I keep missing overhead smashes?",
+      "intent": "missing overhead / smash errors / overhead",
+      "anchor": "Move your feet first, contact the ball high and in front, and aim deep — not straight down.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-ready-position",
+      "cluster": "footwork",
+      "fit": "M",
+      "title": "The pickleball ready position most players get wrong",
+      "intent": "ready position / paddle up / set position",
+      "anchor": "Paddle up and out front, knees bent, weight on the balls of your feet, between your likely shots.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-continental-grip",
+      "cluster": "grip",
+      "fit": "M",
+      "title": "What is the continental grip and why use it in pickleball?",
+      "intent": "continental grip / how to hold paddle / which grip",
+      "anchor": "Hold it like a hammer — the V of thumb and finger on top — so one grip works for both wings.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-legal-serve-rules-2026",
+      "cluster": "serve",
+      "fit": "L",
+      "title": "Is your pickleball serve legal? The 2026 serve rules",
+      "intent": "legal serve / serve rules 2026 / drop serve",
+      "anchor": "Contact below the waist with an upward motion and paddle head below the wrist — or use the drop serve.",
+      "status": "queued"
+    },
+    {
+      "slug": "pickleball-wall-drills",
+      "cluster": "at-home",
+      "fit": "M",
+      "title": "The best pickleball wall drills to practice at home",
+      "intent": "wall drills / practice against wall / at home",
+      "anchor": "Hit low, controlled forehands and backhands against a smooth wall; closer for reflexes, back for power.",
+      "status": "queued"
+    }
+  ]
+}

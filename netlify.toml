@@ -1,0 +1,26 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# /learn is served dynamically from Netlify Blobs by learn-serve (hub, articles,
+# pillars) and sitemap. force=true so the functions own these paths.
+[[redirects]]
+  from = "/learn/*"
+  to = "/.netlify/functions/learn-serve"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/llms.txt"
+  to = "/.netlify/functions/llms"
+  status = 200
+  force = true

@@ -1,0 +1,47 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Deploy to Netlify (prod)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          npx -y netlify-cli@latest deploy --prod \
+            --dir=public \
+            --functions=netlify/functions \
+            --site ${{ secrets.NETLIFY_SITE_ID }}
+
+      - name: Health check (prod is live + serving)
+        run: |
+          url="https://pickleball.withmagic.ai/"
+          for i in $(seq 1 8); do
+            code=$(curl -s -o /tmp/body.html -w "%{http_code}" "$url" || echo 000)
+            echo "attempt $i -> HTTP $code"
+            if [ "$code" = "200" ] && grep -q "one fix" /tmp/body.html; then
+              echo "✅ Live and serving the homepage."
+              exit 0
+            fi
+            sleep 12
+          done
+          echo "❌ Health check failed — prod did not return a healthy homepage."
+          exit 1

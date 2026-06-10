@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loader options</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#171717; --muted:#6b6b6b; --line:#e6e6e6; --bg:#faf9f7; --accent:#1f6feb; --pop:#a9dd00; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding:40px 20px; }
+    h1 { font-family:'DM Serif Display',serif; font-weight:400; font-size:30px; text-align:center; margin-bottom:6px; }
+    .sub { text-align:center; color:var(--muted); margin-bottom:32px; font-size:14px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:740px; margin:0 auto; }
+    @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+    .box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:30px 20px; text-align:center; min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+    .tag { position:absolute; }
+    .name { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin-bottom:8px; }
+
+    /* shared shimmer text (Claude-Code style single message) */
+    .shimmer { font-size:15px; font-weight:500; background:linear-gradient(90deg,#bcbcbc 0%,#bcbcbc 38%,#171717 50%,#bcbcbc 62%,#bcbcbc 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 1.8s linear infinite; }
+    @keyframes shimmer { from { background-position:160% 0; } to { background-position:-160% 0; } }
+
+    /* 1: bouncing pickleball */
+    .pball { width:30px; height:30px; border-radius:50%;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 26% 52%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 74% 52%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 50% 80%, rgba(0,0,0,.25) 0 2px, transparent 2.6px),
+        radial-gradient(circle at 32% 30%, #e8ff66, #a9dd00);
+      animation:bounce .7s cubic-bezier(.5,.05,.5,.95) infinite alternate; }
+    @keyframes bounce { from { transform:translateY(3px) scaleY(.95); } to { transform:translateY(-20px) scaleY(1.05); } }
+
+    /* 2: swinging paddle + ball */
+    .swing-wrap { position:relative; width:80px; height:70px; }
+    .paddle { position:absolute; bottom:0; left:34px; width:24px; height:32px; border-radius:48% 48% 44% 44%; background:#d23b3b; transform-origin:50% 100%; animation:swing 1s ease-in-out infinite alternate; }
+    .paddle::after { content:""; position:absolute; bottom:-13px; left:50%; transform:translateX(-50%); width:5px; height:15px; background:#9a5; border-radius:3px; }
+    @keyframes swing { from { transform:rotate(-42deg); } to { transform:rotate(38deg); } }
+    .miniball { position:absolute; top:6px; right:6px; width:12px; height:12px; border-radius:50%; background:#a9dd00; animation:hop 1s ease-in-out infinite alternate; }
+    @keyframes hop { from { transform:translateY(0); } to { transform:translateY(10px); } }
+
+    /* 3: progress bar */
+    .bar { width:190px; height:7px; border-radius:999px; background:var(--line); overflow:hidden; position:relative; }
+    .bar::after { content:""; position:absolute; top:0; left:-40%; height:100%; width:40%; border-radius:999px; background:linear-gradient(90deg,#a9dd00,#1f6feb); animation:slide 1.3s cubic-bezier(.4,0,.2,1) infinite; }
+    @keyframes slide { 0% { left:-40%; } 100% { left:100%; } }
+
+    /* 4: claude-code minimal (glyph + shimmer) */
+    .glyph { font-size:18px; color:var(--accent); display:inline-block; }
+  </style>
+</head>
+<body>
+  <h1>Pick a loader</h1>
+  <p class="sub">All single-message + subtle motion (no cycling). Same copy: “Analyzing your swing”.</p>
+  <div class="grid">
+    <div class="box">
+      <div class="name">1 · Bouncing ball</div>
+      <div class="pball"></div>
+      <div class="shimmer">Analyzing your swing</div>
+    </div>
+    <div class="box">
+      <div class="name">2 · Swinging paddle</div>
+      <div class="swing-wrap"><div class="miniball"></div><div class="paddle"></div></div>
+      <div class="shimmer">Analyzing your swing</div>
+    </div>
+    <div class="box">
+      <div class="name">3 · Progress bar</div>
+      <div class="bar"></div>
+      <div class="shimmer">Analyzing your swing</div>
+    </div>
+    <div class="box">
+      <div class="name">4 · Claude-Code minimal</div>
+      <div><span class="glyph" id="glyph">✦</span> <span class="shimmer">Analyzing your swing</span></div>
+    </div>
+  </div>
+  <script>
+    // tiny rotating glyph for the minimal option
+    const frames = ["✦","✸","✺","✷"]; let i = 0;
+    setInterval(() => { i = (i + 1) % frames.length; document.getElementById("glyph").textContent = frames[i]; }, 250);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "pickleball-form-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Pickleball Form Check — upload one shadow swing, get one clear fix.",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod --dir=public"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1061.0",
+    "@aws-sdk/s3-request-presigner": "^3.1061.0",
+    "@netlify/blobs": "^8.2.0",
+    "@netlify/functions": "^5.3.0"
+  }
+}

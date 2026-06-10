@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  LOCKED /learn/ ARTICLE TEMPLATE (v2 — new design + AI-search schema)
+  ───────────────────────────────────────────────────────────────────
+  This is the human-readable reference for what scripts/write-article.js
+  generates. Tokens in {{double braces}} are filled from the Gemini JSON
+  (fields: metaDescription, crumbTail, answer, howToTell[], whyItMatters,
+  theFix[{lead,text}], cue, drillIntro, drillSteps[], faqQ, faqA) plus the
+  topic (title, slug) and dates. To change article structure, edit the
+  renderArticle() function in scripts/write-article.js — this file is the spec.
+  Styling comes from /site.css. Do NOT ship this file; it's documentation.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{metaDescription}}" />
+  <link rel="canonical" href="https://pickleball.withmagic.ai/learn/{{slug}}.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{metaDescription}}" />
+  <meta property="og:url" content="https://pickleball.withmagic.ai/learn/{{slug}}.html" />
+  <meta property="og:image" content="https://pickleball.withmagic.ai/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pickleball.withmagic.ai/og.png" />
+  <meta name="theme-color" content="#faf9f7" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+  <main id="main">
+    <p class="crumb"><a href="/">pickleball swing check</a><span class="sep">/</span><a href="/learn/">learn</a><span class="sep">/</span>{{crumbTail}}</p>
+    <h1>{{title}}</h1>
+    <p class="updated">Updated <b>{{Month Year}}</b> · 2-minute read</p>
+
+    <!-- ANSWER-FIRST block — the 2-3 sentences AI engines quote. Keep it self-contained. -->
+    <div class="answer">
+      <p>{{answer}}</p>
+    </div>
+
+    <h2>How to tell</h2>
+    <ul>
+      <!-- {{#howToTell}} --><li>{{sign}}</li><!-- {{/howToTell}} -->
+    </ul>
+
+    <h2>Why it matters</h2>
+    <p>{{whyItMatters}}</p>
+
+    <h2>The fix</h2>
+    <ol>
+      <!-- {{#theFix}} --><li><strong>{{lead}}.</strong> {{text}}</li><!-- {{/theFix}} -->
+    </ol>
+    <p class="cue-line">One cue makes it click: <em>{{cue}}</em></p>
+
+    <h2>2-minute drill</h2>
+    <p>{{drillIntro}}</p>
+    <ul>
+      <!-- {{#drillSteps}} --><li>{{step}}</li><!-- {{/drillSteps}} -->
+    </ul>
+
+    <h2>Check yours in 10 seconds</h2>
+    <p>Not sure if it's you? Film a 10-second shadow swing and the free <a href="/">Pickleball Swing Check</a> will tell you — it gives you one thing to work on.</p>
+    <p><a class="cta-tool" href="/">Check my swing →</a></p>
+
+    <hr />
+    <p class="soon"><a href="/learn/">← more guides</a></p>
+    <footer>
+      © Coding Raj · <a href="https://codingraj.withmagic.ai" target="_blank" rel="noopener noreferrer">codingraj.withmagic.ai</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+    </footer>
+  </main>
+
+  <!-- SCHEMA (4 blocks, all auto-generated): -->
+  <!-- 1. BreadcrumbList — Home › Learn › {{crumbTail}} -->
+  <!-- 2. Article — headline, author (Coding Raj), publisher, datePublished + dateModified -->
+  <!-- 3. HowTo — name=title, totalTime PT2M, steps from theFix[] (name=lead, text=text) -->
+  <!-- 4. FAQPage — one Q/A from faqQ + faqA -->
+</body>
+</html>

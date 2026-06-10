@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html,body { width:1200px; height:630px; }
+    body {
+      background:#fff; color:#15181d;
+      font-family:'IBM Plex Mono',ui-monospace,monospace;
+      padding:72px 80px; position:relative; overflow:hidden;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .top { display:flex; align-items:center; gap:18px; }
+    .mark { width:64px; height:64px; }
+    .kicker { color:#d6006c; font-weight:600; font-size:24px; letter-spacing:.04em; }
+    h1 { font-size:104px; font-weight:700; line-height:1.02; letter-spacing:-0.02em; }
+    .sub { font-size:30px; color:#3b4350; margin-top:26px; max-width:900px; line-height:1.4; }
+    .bottom { display:flex; align-items:center; justify-content:space-between; }
+    .url { font-size:26px; color:#2a4fb0; font-weight:600; }
+    .pill { font-size:22px; color:#5b6470; border:1.5px solid #e7e9ee; border-radius:999px; padding:10px 20px; }
+    .accentbar { position:absolute; left:0; top:0; width:14px; height:100%; background:#2a4fb0; }
+    .accentbar::after { content:""; position:absolute; left:0; bottom:0; width:14px; height:34%; background:#d6006c; }
+  </style>
+</head>
+<body>
+  <div class="accentbar"></div>
+  <div class="top">
+    <svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="7" fill="#2a4fb0"/>
+      <circle cx="16" cy="16" r="10" fill="#fff"/>
+      <g fill="#2a4fb0">
+        <circle cx="16" cy="9.5" r="1.5"/><circle cx="11.2" cy="12.8" r="1.5"/><circle cx="20.8" cy="12.8" r="1.5"/>
+        <circle cx="11.2" cy="19.2" r="1.5"/><circle cx="20.8" cy="19.2" r="1.5"/><circle cx="16" cy="22.5" r="1.5"/>
+      </g>
+      <circle cx="16" cy="16" r="1.7" fill="#d6006c"/>
+    </svg>
+    <span class="kicker">AI PICKLEBALL SWING CHECK</span>
+  </div>
+
+  <div>
+    <h1>film one swing.<br/>get one fix.</h1>
+    <p class="sub">record a 10-second forehand — an AI coach finds the one thing to work on.</p>
+  </div>
+
+  <div class="bottom">
+    <span class="url">pickleball.withmagic.ai</span>
+    <span class="pill">free · no signup · no court needed</span>
+  </div>
+</body>
+</html>

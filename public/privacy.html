@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy — Pickleball Swing Check</title>
+  <meta name="description" content="What Pickleball Swing Check collects and how it's handled. Your video is deleted right after analysis." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://pickleball.withmagic.ai/privacy.html" />
+  <meta name="theme-color" content="#faf9f7" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+  <main id="main">
+    <p class="crumb"><a href="/">pickleball swing check</a><span class="sep">/</span>privacy</p>
+    <h1>Privacy</h1>
+    <p class="updated">Updated <b>June 2026</b></p>
+    <p>Plain-English version: we analyze your swing, then throw the video away. We don't sell your data. Here's the detail.</p>
+
+    <h2>Your swing video</h2>
+    <p>When you record or upload a clip, it's sent to be analyzed and then <strong>deleted right after analysis</strong> — the moment we read it. We don't keep a library of your videos and we don't share them. To generate feedback, the clip (or a few still frames from it) is processed by Google's Gemini API; on the paid API tier, your content is not used to train Google's models.</p>
+
+    <h2>Your email</h2>
+    <p>If you choose to enter your email, we store it only to contact you about new features, early access and a founding discount. We don't sell it or share it. To be removed, reply to any message from us — or use the "Forget this device" button below, which also clears any email tied to this device.</p>
+
+    <h2>Technical &amp; usage data</h2>
+    <p>To keep the tool working and prevent abuse, we may log limited technical data — for example a one-way hashed version of your IP address and basic counts of how often the tool is used. This is used for rate limiting and to understand overall usage. It isn't sold or used to identify you personally.</p>
+
+    <h2>Who processes your data</h2>
+    <ul>
+      <li><strong>Google (Gemini API)</strong> — analyzes your swing to generate feedback.</li>
+      <li><strong>Netlify</strong> — hosts the site and runs the functions.</li>
+      <li><strong>Cloudflare R2</strong> — briefly receives the uploaded clip so it can be analyzed; it's deleted right after.</li>
+    </ul>
+
+    <h2>Your choices</h2>
+    <p>Your video is deleted automatically. To remove your email, just reply to an email from us. Questions? Reach us via <a href="https://codingraj.withmagic.ai" target="_blank" rel="noopener noreferrer">codingraj.withmagic.ai</a>.</p>
+    <p>For rate limiting, your browser keeps a random ID (no name, no email, nothing personal). You can wipe it any time:</p>
+    <p>
+      <button type="button" id="forgetBtn" class="forget">Forget this device</button>
+      <span id="forgetDone" class="forget-done" hidden>Done — this device has been forgotten.</span>
+    </p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the updated version will live on this page.</p>
+
+    <hr />
+    <footer>
+      © Coding Raj · <a href="/">home</a> · <a href="/terms.html">Terms</a>
+    </footer>
+  </main>
+
+  <style>
+    .forget { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--accent); background: var(--surface); border: 1.5px solid var(--accent-fill); border-radius: 8px; padding: 11px 16px; cursor: pointer; min-height: 44px; }
+    .forget:hover { background: var(--surface-2); }
+    .forget-done { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-left: 10px; }
+  </style>
+  <script>
+    document.getElementById("forgetBtn").addEventListener("click", async () => {
+      const id = localStorage.getItem("psc_device");
+      if (id) {
+        try {
+          await fetch("/.netlify/functions/forget", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ deviceId: id }),
+          });
+        } catch (_) {}
+      }
+      localStorage.removeItem("psc_device");
+      document.getElementById("forgetBtn").hidden = true;
+      document.getElementById("forgetDone").hidden = false;
+    });
+  </script>
+</body>
+</html>

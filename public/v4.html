@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pickleball form check — film one swing, get one fix</title>
+  <meta name="description" content="A no-nonsense tool: record a 10s pickleball forehand, get one AI form fix. Free, no signup, video deleted after analysis." />
+  <link rel="canonical" href="https://pickleball.withmagic.ai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="pickleball form check" />
+  <meta property="og:description" content="film one swing, get one fix. free." />
+  <meta property="og:url" content="https://pickleball.withmagic.ai/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#2347ff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Variant 4 — refined utilitarian. White, IBM Plex Mono, blue tool / pink links. */
+    :root { --ink:#15181d; --muted:#5b6470; --line:#e7e9ee; --blue:#2347ff; --pink:#d6006c; --pinkbright:#ff2d8b; --accent:var(--blue); }
+    body { background:#ffffff; color:var(--ink); font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace; }
+    main { max-width:560px; }
+    ::selection { background:#ffd6e9; }
+
+    .skip { position:absolute; left:-999px; }
+    .skip:focus { left:12px; top:12px; background:#fff; padding:8px 12px; border:2px solid var(--blue); border-radius:8px; z-index:10; }
+
+    .kicker { color:var(--pink); font-weight:600; }
+    h1 { font-family:'IBM Plex Mono',monospace; font-size:25px; font-weight:700; line-height:1.32; letter-spacing:-0.01em; text-transform:none; }
+    .rule { border:none; border-top:1px dashed #c9cdd6; margin:18px 0; }
+    .sub { font-size:15px; color:#3b4350; }
+
+    .card { border:1px solid var(--line); border-radius:8px; background:#fff; box-shadow:0 1px 2px rgba(20,30,60,.04); }
+    .cta { background:var(--blue); border-radius:8px; font-family:inherit; font-weight:600; }
+    .cta:hover { background:#1736e6; }
+    .cta.secondary { background:#fff; color:var(--ink); border:1px solid #d7dbe2; }
+    .cta.secondary:hover { background:#f7f8fb; }
+    .hint { font-size:12px; }
+
+    a { color:var(--pink); text-underline-offset:3px; text-decoration-thickness:1.5px; }
+    a:hover { color:#a80055; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline:3px solid #2347ff55; outline-offset:2px; }
+
+    /* result + loader accents on this palette */
+    .lbl { color:var(--blue); }
+    .glyph { color:var(--blue); }
+    .cue { font-family:'IBM Plex Mono',monospace; font-size:21px; font-weight:700; }
+    .chip { border-color:var(--line); }
+    .drillbox { border-left-color:var(--pinkbright); }
+    .overlay .dot { background:var(--pinkbright); }
+    .reset:hover { color:var(--pink); }
+
+    .meta { font-size:13px; color:var(--muted); margin-top:8px; }
+    nav.foot { margin-top:14px; font-size:13px; display:flex; gap:16px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+  <main id="main">
+    <header>
+      <p class="kicker">AI PICKLEBALL FORM CHECK</p>
+      <hr class="rule" />
+      <h1>film one swing.<br />get one fix.</h1>
+      <p class="sub">record a 10-second forehand. an AI coach returns the single most important correction. that's the whole tool.</p>
+    </header>
+
+    <section class="card" aria-label="Analyze your swing" style="margin-top:18px;">
+      <input type="file" id="fileInput" accept="video/*" aria-label="Upload a swing video" hidden />
+      <div class="choices" id="chooser">
+        <button class="cta" id="recordBtn" type="button">record my swing</button>
+        <button class="cta secondary" id="uploadBtn" type="button">upload a clip</button>
+        <p class="hint">prop your phone up · 3-2-1 countdown · records 10s</p>
+      </div>
+      <div id="stage" hidden>
+        <div id="previewWrap">
+          <video id="preview" playsinline muted aria-label="Your recorded swing"></video>
+          <div class="overlay" id="overlay" role="status" aria-live="assertive" hidden></div>
+        </div>
+        <button class="cta" id="analyzeBtn" hidden>check my form</button>
+        <p class="reset" id="resetBtn" role="button" tabindex="0" hidden>↺ start over</p>
+      </div>
+    </section>
+
+    <section class="card" id="result" role="status" aria-live="polite" aria-atomic="true" hidden></section>
+
+    <section class="capture" id="capture" hidden>
+      <p>get a new fix each week as you practice?</p>
+      <form id="emailForm">
+        <label for="emailInput" class="skip">Email address</label>
+        <input type="email" id="emailInput" placeholder="you@email.com" required />
+        <button type="submit">subscribe</button>
+      </form>
+      <p class="capture-done" id="captureDone" hidden>ok — talk soon.</p>
+    </section>
+
+    <hr class="rule" style="margin-top:28px;" />
+    <p class="meta">free · no signup · your video is deleted after analysis</p>
+    <nav class="foot" aria-label="Footer">
+      <a href="#main">run it</a>
+      <a href="#main">how it works</a>
+      <a href="#main">about</a>
+    </nav>
+  </main>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Pickleball Form Check","applicationCategory":"SportsApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://pickleball.withmagic.ai/"}
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
