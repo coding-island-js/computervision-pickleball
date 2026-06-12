@@ -33,11 +33,27 @@ function deviceId() {
   if (v === "r4j-2026") localStorage.setItem("psc_notrack", "1");
   else if (v === "off") localStorage.removeItem("psc_notrack");
 })();
+// Capture UTM tags once on first landing so source survives later navigation.
+function utmParams() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const u = {};
+    if (q.get("utm_source")) u.source = q.get("utm_source").slice(0, 60);
+    if (q.get("utm_medium")) u.medium = q.get("utm_medium").slice(0, 60);
+    return Object.keys(u).length ? u : undefined;
+  } catch (_) { return undefined; }
+}
 function track(eventName) {
   if (localStorage.getItem("psc_notrack")) return Promise.resolve(null); // your device — not counted
   return fetch("/.netlify/functions/track", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event: eventName, deviceId: deviceId() }),
+    body: JSON.stringify({
+      event: eventName,
+      deviceId: deviceId(),
+      ref: document.referrer || "",
+      path: location.pathname,
+      utm: utmParams(),
+    }),
   }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 }
 track("visit"); // fire-and-forget page visit

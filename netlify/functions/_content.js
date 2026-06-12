@@ -81,7 +81,35 @@ const head = (title, desc, url, ogType, ogDesc) => `<head>
 </head>`;
 const footer = `    <footer>
       © Coding Raj · <a href="https://codingraj.withmagic.ai" target="_blank" rel="noopener noreferrer">codingraj.withmagic.ai</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
-    </footer>`;
+    </footer>
+    <script>
+    // Privacy-light blog view tracking. Shares the tool's random device id (no PII),
+    // honors the owner ?notrack flag, and never blocks the page.
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get("owner") === "r4j-2026") localStorage.setItem("psc_notrack", "1");
+        else if (q.get("owner") === "off") localStorage.removeItem("psc_notrack");
+        if (localStorage.getItem("psc_notrack")) return;
+        var id = localStorage.getItem("psc_device");
+        if (!id) {
+          id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+             : "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem("psc_device", id);
+        }
+        var utm = {};
+        if (q.get("utm_source")) utm.source = q.get("utm_source").slice(0, 60);
+        if (q.get("utm_medium")) utm.medium = q.get("utm_medium").slice(0, 60);
+        fetch("/.netlify/functions/track", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: "visit", deviceId: id, ref: document.referrer || "",
+            path: location.pathname, utm: Object.keys(utm).length ? utm : undefined
+          }),
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+    </script>`;
 const ld = (obj) => `  <script type="application/ld+json">\n  ${JSON.stringify(obj)}\n  </script>`;
 
 // ---- render: article ----
