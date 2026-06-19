@@ -89,6 +89,16 @@
     <button id="load">Load</button>
   </div>
   <div id="out"></div>
+
+  <h2 style="margin-top:30px;"><span class="tick"></span>This device</h2>
+  <div class="panel" style="padding-bottom:16px;">
+    <p class="sub" style="margin:0 0 12px;">Pull your own testing out of the numbers. Removes this browser's
+      activity (<code id="devid" style="font-size:12px;"></code>) from every stored day — fixes the unique-visitor
+      count and the blog→swing funnel. Run it once in each browser you've tested from.</p>
+    <button id="purge">Remove my visits from all stats</button>
+    <span id="purgemsg" class="sub" style="margin-left:10px;"></span>
+  </div>
+
   <p class="muted">Token = ADMIN_TOKEN env var. Stored locally in this browser only. Spike alert emails fire at 50 unique/day.</p>
 
   <script>
@@ -215,6 +225,29 @@
     }
 
     function twoCol(a, b) { return `<div class="two"><div>${a}</div><div>${b}</div></div>`; }
+
+    // --- "Remove my visits" — purge this browser's deviceId across all days ---
+    const myDeviceId = localStorage.getItem("psc_device") || "";
+    $("devid").textContent = myDeviceId || "no device id in this browser";
+    $("purge").addEventListener("click", async () => {
+      const token = $("token").value.trim();
+      if (!token) { $("purgemsg").textContent = "Load with your admin token first."; return; }
+      if (!myDeviceId) { $("purgemsg").textContent = "This browser was never tracked — nothing to remove."; return; }
+      if (!confirm("Remove this browser's visits from every stored day?")) return;
+      $("purge").disabled = true;
+      $("purgemsg").textContent = "Removing…";
+      try {
+        const r = await fetch("/.netlify/functions/forget", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ deviceId: myDeviceId, token, allDays: true }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 401) { $("purgemsg").textContent = "Wrong token."; }
+        else if (!r.ok) { $("purgemsg").textContent = "Error (" + r.status + ")."; }
+        else { $("purgemsg").textContent = `Done — cleared from ${d.daysCleared || 0} day(s). Reloading…`; setTimeout(load, 900); }
+      } catch (e) { $("purgemsg").textContent = e.message; }
+      finally { $("purge").disabled = false; }
+    });
   </script>
 </body>
 </html>

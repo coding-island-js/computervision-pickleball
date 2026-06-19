@@ -1,8 +1,14 @@
-// "Forget this device" — removes the identifiers we hold for a device today.
-// POST { deviceId }. Deletes the device's rate-limit doc and drops it from
-// today's unique-device map. Best-effort; honest about what it can clear.
+// "Forget this device" — removes the identifiers we hold for a device.
+// POST { deviceId }                  -> clears the device from TODAY (public, self-serve).
+// POST { deviceId, token, allDays }  -> admin: strips the device from EVERY stored day
+//                                       (last 60). Used by the admin page to pull Raj's
+//                                       own testing out of the visitor/funnel numbers.
+// Best-effort; honest about what it can clear. Raw page-view/source counters are not
+// per-device, so those can't be decremented — only the unique-device + funnel data.
 
 const { store, today, getDay, json } = require("./_analytics.js");
+
+const PURGE_DAYS = 60;
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
@@ -12,16 +18,27 @@ exports.handler = async (event) => {
   const deviceId = String(body.deviceId || "").slice(0, 64);
   if (!deviceId) return json(400, { error: "Missing deviceId" });
 
+  // Admin "remove me from all stats": token-gated, sweeps the whole window.
+  const isAdminAll = !!body.allDays && body.token && body.token === process.env.ADMIN_TOKEN;
+  if (body.allDays && !isAdminAll) return json(401, { error: "Unauthorized" });
+
   let s;
   try { s = await store(); } catch (_) { return json(200, { ok: true, degraded: true }); }
 
-  const date = today();
-  try { await s.delete(`rl:${date}:${deviceId}`); } catch (_) {}
+  const base = today();
+  const baseMs = Date.parse(base + "T00:00:00Z");
+  const span = isAdminAll ? PURGE_DAYS : 1;
+  let daysCleared = 0;
 
-  const day = await getDay(s, date);
-  if (day.devices && day.devices[deviceId]) {
-    delete day.devices[deviceId];
-    await s.setJSON(`day:${date}`, day);
+  for (let i = 0; i < span; i++) {
+    const date = new Date(baseMs - i * 86400000).toISOString().slice(0, 10);
+    try { await s.delete(`rl:${date}:${deviceId}`); } catch (_) {}
+    const day = await getDay(s, date);
+    if (day.devices && day.devices[deviceId]) {
+      delete day.devices[deviceId];
+      await s.setJSON(`day:${date}`, day);
+      daysCleared++;
+    }
   }
 
   // Also drop any captured email tied to this device (emails are keyed by
@@ -34,5 +51,5 @@ exports.handler = async (event) => {
     }
   } catch (_) {}
 
-  return json(200, { ok: true });
+  return json(200, { ok: true, daysCleared });
 };
